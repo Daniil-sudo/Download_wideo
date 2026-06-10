@@ -1,0 +1,21 @@
+import yt_dlp
+
+
+def download_video(url, output_path='.',
+                   user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'):
+    ydl_opts = {
+        'outtmpl': f'{output_path}/%(title)s.%(ext)s',  
+        'user_agent': user_agent,  
+    }
+
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([url])
+        print("Скачивание завершено.")
+    except Exception as e:
+        print(f"Произошла ошибка: {e}")
+
+
+if __name__ == "__main__":
+    video_url = input("Введите URL видео: ")
+    download_video(video_url)
